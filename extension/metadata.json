@@ -1,0 +1,7 @@
+{
+  "uuid": "shotgun@io.github.shotgun",
+  "name": "shotgun",
+  "description": "Top bar icon for shotgun. Left-click takes a screenshot, right-click opens a menu.",
+  "shell-version": ["50"],
+  "version-name": "0.6.0"
+}

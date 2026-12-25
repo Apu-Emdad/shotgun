@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=shotgun
+Comment=Show the shotgun icon in the top bar
+Exec=shotgun --background
+TryExec=shotgun
+Icon=applets-screenshooter
+Terminal=false

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=shotgun
+Comment=Take a screenshot and mark it up
+Exec=shotgun
+Icon=applets-screenshooter
+Terminal=false
+Categories=Graphics;Utility;
