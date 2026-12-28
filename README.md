@@ -15,7 +15,7 @@ Build the package, then install it. apt installs the dependencies for you.
 ```
 
 ```bash
-sudo apt install ./shotgun_0.6.0_all.deb
+sudo apt install ./shotgun_0.8.0_all.deb
 ```
 
 Then start it with `shotgun`, or from the app grid.
@@ -24,7 +24,7 @@ An icon stays in the top bar. Click it to start a screenshot.
 The installed package also starts the icon at login (`shotgun --background`).
 To stop that, turn shotgun off in the startup apps settings.
 
-### Right-click menu with Quit (GNOME 50)
+### Right-click menu and shortcut key (GNOME 50)
 
 Ubuntu's top bar does not tell apps which mouse button was used. The package has a small GNOME extension for that.
 Log out and in once after installing, then turn it on:
@@ -33,7 +33,10 @@ Log out and in once after installing, then turn it on:
 gnome-extensions enable shotgun@io.github.shotgun
 ```
 
-Left-click then takes a screenshot, and right-click shows **Quit**.
+Left-click then takes a screenshot. Right-click shows **Set shortcut…** and **Quit**.
+The shortcut key starts a screenshot from anywhere while shotgun runs. It is saved in `~/.config/shotgun/shortcut`.
+If GNOME already uses the key, like Print, shotgun asks if you want to override it. GNOME gets the key back when shotgun quits.
+After an update, log out and in again so that GNOME loads the new version of the extension.
 Without the extension, any click takes a screenshot. To quit, run `pkill -f bin/shotgun`.
 
 ## Run without installing

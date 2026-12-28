@@ -2,7 +2,7 @@
 # Build shotgun_<version>_all.deb in this folder. No sudo needed.
 set -e
 cd "$(dirname "$0")"
-VERSION=0.6.0
+VERSION=0.8.0
 ROOT=$(mktemp -d)
 trap 'rm -rf "$ROOT"' EXIT
 chmod 755 "$ROOT"
