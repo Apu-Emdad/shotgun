@@ -3,5 +3,5 @@
   "name": "shotgun",
   "description": "Top bar icon for shotgun. Left-click takes a screenshot, right-click opens a menu to set a shortcut key or quit.",
   "shell-version": ["50"],
-  "version-name": "0.8.0"
+  "version-name": "0.9.0"
 }

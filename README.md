@@ -15,7 +15,7 @@ Build the package, then install it. apt installs the dependencies for you.
 ```
 
 ```bash
-sudo apt install ./shotgun_0.8.0_all.deb
+sudo apt install ./shotgun_0.9.0_all.deb
 ```
 
 Then start it with `shotgun`, or from the app grid.

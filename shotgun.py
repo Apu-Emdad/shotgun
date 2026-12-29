@@ -360,7 +360,7 @@ class Overlay(Gtk.ApplicationWindow):
     TOOLS = [("Select or resize", "select"), ("Pen", "pen"), ("Arrow", "arrow"),
              ("Rectangle", "rect"), ("Text", "text")]
 
-    def __init__(self, app, monitor=None):
+    def __init__(self, app, monitor):
         super().__init__(application=app, title="shotgun", decorated=False)
         self.app = app
         self.monitor = monitor
@@ -400,12 +400,9 @@ class Overlay(Gtk.ApplicationWindow):
         self.add_controller(keys)
         self.connect("close-request", self.on_close)
 
-        if monitor is None:
-            self.maximize()
-
     def show_on_monitor(self):
         """
-        Open on self.monitor, for every window after the first one.
+        Open on self.monitor.
 
         Wayland lets us pick a monitor only for fullscreen windows. So ask for
         fullscreen there, then switch to maximized. GNOME would show a black
@@ -1068,22 +1065,12 @@ class App(Gtk.Application):
     def do_activate(self):
         if self.overlays:
             return
-        # The first window opens on the monitor in use. When we know which one
-        # that is, cover the others too.
-        first = Overlay(self)
-        self.overlays = [first]
-        first.present()
-        first.get_surface().connect("enter-monitor", self.on_first_monitor, first)
-
-    def on_first_monitor(self, surface, monitor, first):
-        if first.monitor:
-            return
-        first.monitor = monitor
-        for other in first.get_display().get_monitors():
-            if other != monitor:
-                win = Overlay(self, other)
-                self.overlays.append(win)
-                win.show_on_monitor()
+        # Name the monitor of every window. Guessing where the desktop put a
+        # window can give two windows on one monitor and none on the other.
+        for monitor in Gdk.Display.get_default().get_monitors():
+            win = Overlay(self, monitor)
+            self.overlays.append(win)
+            win.show_on_monitor()
 
     def selected_overlay(self):
         return next((w for w in self.overlays if w.sel), None)
